@@ -25,9 +25,14 @@
 │   ├── 02_osobennosti_i_problemy_mas.md
 │   ├── 03_sravnenie_s_mikroservisami.md
 │   └── 04_plan_lektsii.md
-└── 03_coordination_problems/
-    ├── 01_mikroservisy.md
-    ├── 02_mnogoagentnye_sistemy.md
-    ├── 03_itog_i_napravleniya.md
-    └── 04_plan_lektsii.md
+├── 03_coordination_problems/
+│   ├── 01_mikroservisy.md
+│   ├── 02_mnogoagentnye_sistemy.md
+│   ├── 03_itog_i_napravleniya.md
+│   └── 04_plan_lektsii.md
+└── 04_agentic_workloads/
+    ├── nir-04-agentic-workloads.md
+    └── nir-04-review-materials.md
 ```
+
+[Задание № 4: управление ресурсами для агентных нагрузок](04_agentic_workloads/nir-04-agentic-workloads.md) · [Материалы обзора](04_agentic_workloads/nir-04-review-materials.md)
