@@ -1,24 +1,40 @@
 package main
 
-import "testing"
+import (
+	"testing"
+
+	"github.com/joshixap/nir-microservices/internal/model"
+)
 
 func TestWidth(t *testing.T) {
-	// Two inputs, one barrier, two outputs. Only matching on the closure gives 2.
-	g := graph{{1, nil}, {1, nil}, {1, []int{0, 1}}, {1, []int{2}}, {1, []int{2}}}
-	a := analyze(g)
-	if a.width != 2 || a.height != 3 || a.span != 3 || a.work != 5 {
+	// без косвенных зависимостей ширина получится равной трём вместо двух
+	g := model.Graph{
+		{Work: 1},
+		{Work: 1},
+		{Work: 1, Parents: []int{0, 1}},
+		{Work: 1, Parents: []int{2}},
+		{Work: 1, Parents: []int{2}}}
+	a := model.Analyze(g)
+	if a.Width != 2 || a.Height != 3 || a.Span != 3 || a.Work != 5 {
 		t.Fatal(a)
 	}
-	if got := run(g, a.tail, []float64{1, 1}); got != 3 {
+	if got := run(g, a.Tail, []float64{1, 1}); got != 3 {
 		t.Fatal(got)
 	}
 }
 
 func TestSlowBranch(t *testing.T) {
-	g := graph{{2, nil}, {4, []int{0}}, {4, []int{0}}, {2, []int{2}}, {4, []int{3}}, {2, []int{4}}, {2, []int{1, 5}}}
-	a := analyze(g)
+	g := model.Graph{
+		{Work: 2},
+		{Work: 4, Parents: []int{0}},
+		{Work: 4, Parents: []int{0}},
+		{Work: 2, Parents: []int{2}},
+		{Work: 4, Parents: []int{3}},
+		{Work: 2, Parents: []int{4}},
+		{Work: 2, Parents: []int{1, 5}}}
+	a := model.Analyze(g)
 	s := []float64{1, 2}
-	if a.span != 16 || a.width != 2 || run(g, a.tail, s) != 8 || run(g, make([]int, len(g)), s) != 10 {
+	if a.Span != 16 || a.Width != 2 || run(g, a.Tail, s) != 8 || run(g, make([]int, len(g)), s) != 10 {
 		t.Fatal(a)
 	}
 }

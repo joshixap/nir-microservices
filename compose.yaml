@@ -1,0 +1,21 @@
+name: nir-agent-lab
+services:
+  api:
+    build: .
+    image: nir-agent-lab:local
+    ports:
+      - "127.0.0.1:18080:8080"
+    command: ["-scheduler=http://scheduler:8080", "-workers=http://fast:8080,http://slow:8080"]
+    depends_on: [scheduler, fast, slow]
+  scheduler:
+    image: nir-agent-lab:local
+    pull_policy: never
+    command: ["-role=scheduler"]
+  fast:
+    image: nir-agent-lab:local
+    pull_policy: never
+    command: ["-role=worker", "-speed=${FAST_SPEED:-2}"]
+  slow:
+    image: nir-agent-lab:local
+    pull_policy: never
+    command: ["-role=worker", "-speed=${SLOW_SPEED:-1}"]
