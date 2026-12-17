@@ -1,0 +1,11 @@
+{
+  "Strategy": "tail",
+  "Nodes": [
+    {"Work": 40},
+    {"Work": 80, "Parents": [0]},
+    {"Work": 80, "Parents": [0]},
+    {"Work": 40, "Parents": [2]},
+    {"Work": 40, "Parents": [1, 3]}
+  ],
+  "Retries": {"2": 1}
+}
